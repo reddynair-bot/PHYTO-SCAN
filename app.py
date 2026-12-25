@@ -3,6 +3,7 @@ import tensorflow as tf
 import numpy as np
 import json
 from PIL import Image
+from datetime import datetime
 
 # PHYTO-SCAN 2.0 — built-in multilingual interface
 # Keep phytoscan_best.keras and class_names.json in the same folder as this file.
@@ -258,6 +259,9 @@ def translate_condition(raw_condition, language_pack):
 
 
 st.set_page_config(page_title="PHYTO-SCAN", page_icon="🌱", layout="centered")
+# Temporary scan history — maximum 15 scans per session
+if "scan_history" not in st.session_state:
+    st.session_state.scan_history = []
 
 language = st.selectbox("🌐 Language / भाषा / భాష / 语言", list(LANGUAGES.keys()), index=0)
 lang_code = LANGUAGES[language]
@@ -357,6 +361,53 @@ if uploaded_file is not None:
         st.divider()
         st.info(tr("disclaimer"))
 
+        # Save successful scan to history
+        scan_record = {
+            "time": datetime.now().strftime("%d %b %Y, %I:%M %p"),
+            "plant": selected_plant,
+            "condition": raw_condition,
+            "confidence": confidence,
+            "care": care_items,
+        }
+
+        if (
+            not st.session_state.scan_history
+            or st.session_state.scan_history[0] != scan_record
+        ):
+            st.session_state.scan_history.insert(0, scan_record)
+            st.session_state.scan_history = (
+                st.session_state.scan_history[:15]
+            )
+
 with st.expander(tr("about")):
     st.write(tr("about1"))
     st.write(tr("about2"))
+
+
+# SCAN HISTORY DISPLAY
+st.divider()
+st.header("🕘 Scan History")
+
+history = st.session_state.scan_history
+
+if not history:
+    st.info("No scans saved in this session yet.")
+
+else:
+    st.caption(f"{len(history)} of 15 scans saved")
+
+    for index, scan in enumerate(history):
+        with st.expander(
+            f"{scan['plant']} — {scan['condition']} | {scan['time']}"
+        ):
+            st.write(f"**Plant:** {scan['plant']}")
+            st.write(f"**Prediction:** {scan['condition']}")
+            st.write(f"**Confidence:** {scan['confidence'] * 100:.2f}%")
+
+            st.write("**Care guidance:**")
+            for item in scan["care"]:
+                st.markdown(f"- {item}")
+
+    if st.button("🗑️ Clear Scan History"):
+        st.session_state.scan_history = []
+        st.rerun()
