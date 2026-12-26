@@ -577,4 +577,20 @@ st.caption(
     "Prototype storage: records are currently held in the "
     "active app session. Permanent cloud storage will be added later."
 )
+# VOICE SYMPTOM ANALYSIS
+st.divider()
+st.subheader("🎙️ Voice Symptom Analysis")
 
+st.write("Describe the symptoms you observe on your plant.")
+
+voice_text = speech_to_text(
+    language=VOICE_LANGUAGES[language],
+    start_prompt="🎤 Start speaking",
+    stop_prompt="⏹️ Stop recording",
+    just_once=True,
+    key="voice_symptom"
+)
+
+if voice_text:
+    st.write("Recognised symptoms:")
+    st.info(voice_text)
