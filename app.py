@@ -594,3 +594,41 @@ voice_text = speech_to_text(
 if voice_text:
     st.write("Recognised symptoms:")
     st.info(voice_text)
+
+    text = voice_text.lower()
+
+    symptoms = {
+        "Yellowing": ["yellow", "yellowing"],
+        "Brown spots": ["brown spots", "brown patches"],
+        "Leaf curling": ["curling", "curled"],
+        "Wilting": ["wilting", "wilted", "drooping"],
+        "White growth": ["white powder", "white growth"],
+        "Black spots": ["black spots", "dark spots"],
+        "Holes in leaves": ["holes", "eaten leaves"],
+        "Dry leaves": ["dry", "dried", "crispy"]
+    }
+
+    detected = []
+
+    for symptom, keywords in symptoms.items():
+        if any(word in text for word in keywords):
+            detected.append(symptom)
+
+    st.subheader("🔍 Symptom Analysis")
+
+    if detected:
+        st.success("Symptoms detected: " + ", ".join(detected))
+        st.write(
+            "These symptoms may be associated with plant disease, "
+            "environmental stress, or nutrient deficiencies."
+        )
+        st.info(
+            "Recommendation: Scan a clear image of the affected leaf "
+            "to get an additional AI-based assessment."
+        )
+    else:
+        st.warning(
+            "No recognised symptom keywords found. "
+            "Try describing visible changes such as yellow leaves, "
+            "brown spots, curling, or wilting."
+        )
