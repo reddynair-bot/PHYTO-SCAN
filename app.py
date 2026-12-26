@@ -411,3 +411,157 @@ else:
     if st.button("🗑️ Clear Scan History"):
         st.session_state.scan_history = []
         st.rerun()
+        
+# ==========================================
+# 🌱 PHYTO-SCAN — PLANT RECOVERY TRACKER
+# Prototype: session-based storage for now
+# ==========================================
+
+if "tracked_plants" not in st.session_state:
+    st.session_state.tracked_plants = []
+
+st.divider()
+st.header("🌿 Plant Recovery Tracker")
+st.write(
+    "Create individual plant profiles and record their "
+    "care and progress over time."
+)
+
+# CREATE A PLANT PROFILE
+with st.expander("➕ Add a new plant", expanded=True):
+
+    new_plant_name = st.text_input(
+        "Plant name",
+        placeholder="e.g. Tomato Plant 1",
+        key="tracker_new_name"
+    )
+
+    new_plant_type = st.selectbox(
+        "Plant type",
+        ["Tomato", "Potato", "Bell Pepper", "Other"],
+        key="tracker_new_type"
+    )
+
+    if st.button("🌱 Create Plant Profile", key="create_plant"):
+
+        if not new_plant_name.strip():
+            st.warning("Please enter a plant name.")
+
+        elif any(
+            p["name"].lower() == new_plant_name.strip().lower()
+            for p in st.session_state.tracked_plants
+        ):
+            st.warning("A plant with this name already exists.")
+
+        else:
+            st.session_state.tracked_plants.append({
+                "name": new_plant_name.strip(),
+                "type": new_plant_type,
+                "date_added": datetime.now().strftime(
+                    "%d %b %Y"
+                ),
+                "updates": []
+            })
+
+            st.success("Plant profile created!")
+            st.rerun()
+
+
+# DISPLAY AND UPDATE PLANT PROFILES
+plants = st.session_state.tracked_plants
+
+if not plants:
+    st.info("No plants added yet. Create your first plant profile above.")
+
+else:
+    plant_names = [p["name"] for p in plants]
+
+    selected_name = st.selectbox(
+        "Select a plant to manage",
+        plant_names,
+        key="tracker_selected_plant"
+    )
+
+    selected_plant_record = next(
+        p for p in plants if p["name"] == selected_name
+    )
+
+    st.subheader("🌱 " + selected_plant_record["name"])
+    st.write("**Plant type:**", selected_plant_record["type"])
+    st.write("**Date added:**", selected_plant_record["date_added"])
+
+    # ADD A PROGRESS UPDATE
+    st.markdown("### 📝 Record a care update")
+
+    update_note = st.text_area(
+        "What happened with this plant?",
+        placeholder=(
+            "e.g. Watered the plant, noticed new leaves, "
+            "or observed changes in leaf colour..."
+        ),
+        key="tracker_update_note"
+    )
+
+    update_photo = st.file_uploader(
+        "Upload a progress photo (optional)",
+        type=["jpg", "jpeg", "png"],
+        key="tracker_update_photo"
+    )
+
+    if st.button("💾 Save Progress Update", key="save_plant_update"):
+
+        if not update_note.strip() and update_photo is None:
+            st.warning("Add a note or a photo before saving.")
+
+        else:
+            photo_bytes = (
+                update_photo.getvalue()
+                if update_photo is not None
+                else None
+            )
+
+            selected_plant_record["updates"].insert(0, {
+                "date": datetime.now().strftime(
+                    "%d %b %Y, %I:%M %p"
+                ),
+                "note": update_note.strip(),
+                "photo": photo_bytes
+            })
+
+            st.success("Progress update saved!")
+            st.rerun()
+
+    # PLANT PROGRESS TIMELINE
+    st.divider()
+    st.markdown("### 📅 Progress Timeline")
+
+    updates = selected_plant_record["updates"]
+
+    if not updates:
+        st.info("No progress updates recorded for this plant yet.")
+
+    else:
+        for number, update in enumerate(updates, start=1):
+
+            with st.expander(
+                f"Update {number} — {update['date']}"
+            ):
+                if update["note"]:
+                    st.write(update["note"])
+
+                if update["photo"] is not None:
+                    st.image(
+                        update["photo"],
+                        caption="Plant progress photo",
+                        use_container_width=True
+                    )
+
+        st.caption(
+            f"{len(updates)} progress update(s) recorded."
+        )
+
+st.caption(
+    "Prototype storage: records are currently held in the "
+    "active app session. Permanent cloud storage will be added later."
+)
+
