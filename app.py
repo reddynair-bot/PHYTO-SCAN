@@ -522,8 +522,7 @@ else:
         key="tracker_update_photo"
     )
 
-    if st.button("💾 Save Progress Update", key="save_plant_update"):
-
+       if st.button("💾 Save Progress Update", key="save_plant_update"):
         if not update_note.strip() and update_photo is None:
             st.warning("Add a note or a photo before saving.")
 
@@ -534,10 +533,10 @@ else:
                 else None
             )
 
-           selected_plant_record["updates"].insert(0, {
-    "date": datetime.now(ZoneInfo("Asia/Kolkata")).strftime(
-        "%d %b %Y, %I:%M %p"
-    ),
+            selected_plant_record["updates"].insert(0, {
+                "date": datetime.now(ZoneInfo("Asia/Kolkata")).strftime(
+                    "%d %b %Y, %I:%M %p"
+                ),
                 "note": update_note.strip(),
                 "photo": photo_bytes
             })
