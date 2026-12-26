@@ -5,6 +5,7 @@ import json
 from PIL import Image
 from datetime import datetime
 from streamlit_mic_recorder import speech_to_text
+from zoneinfo import ZoneInfo
 
 # PHYTO-SCAN 2.0 — built-in multilingual interface
 # Keep phytoscan_best.keras and class_names.json in the same folder as this file.
@@ -533,10 +534,10 @@ else:
                 else None
             )
 
-            selected_plant_record["updates"].insert(0, {
-                "date": datetime.now().strftime(
-                    "%d %b %Y, %I:%M %p"
-                ),
+           selected_plant_record["updates"].insert(0, {
+    "date": datetime.now(ZoneInfo("Asia/Kolkata")).strftime(
+        "%d %b %Y, %I:%M %p"
+    ),
                 "note": update_note.strip(),
                 "photo": photo_bytes
             })
