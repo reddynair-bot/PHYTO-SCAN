@@ -4,6 +4,7 @@ import numpy as np
 import json
 from PIL import Image
 from datetime import datetime
+from streamlit_mic_recorder import speech_to_text
 
 # PHYTO-SCAN 2.0 — built-in multilingual interface
 # Keep phytoscan_best.keras and class_names.json in the same folder as this file.
