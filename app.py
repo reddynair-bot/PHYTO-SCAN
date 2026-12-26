@@ -14,6 +14,18 @@ LANGUAGES = {
     "Spanish": "es", "Arabic": "ar", "French": "fr", "Portuguese": "pt",
     "Bengali": "bn", "Tamil": "ta"
 }
+VOICE_LANGUAGES = {
+    "English": "en-IN",
+    "Hindi": "hi-IN",
+    "Telugu": "te-IN",
+    "Mandarin Chinese": "zh-CN",
+    "Spanish": "es-ES",
+    "Arabic": "ar-SA",
+    "French": "fr-FR",
+    "Portuguese": "pt-PT",
+    "Bengali": "bn-IN",
+    "Tamil": "ta-IN"
+}
 
 # All visible interface text is selected from this dictionary.
 T = {
