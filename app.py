@@ -615,20 +615,70 @@ if voice_text:
             detected.append(symptom)
 
     st.subheader("🔍 Symptom Analysis")
-
+    
     if detected:
+        possible_causes = {
+            "Yellowing": [
+                "Nutrient deficiency",
+                "Overwatering or underwatering",
+                "Possible plant disease"
+            ],
+            "Brown spots": [
+                "Possible fungal infection",
+                "Possible bacterial infection",
+                "Environmental stress"
+            ],
+            "Leaf curling": [
+                "Pest activity",
+                "Possible viral infection",
+                "Heat or water stress"
+            ],
+            "Wilting": [
+                "Water stress",
+                "Root problems",
+                "Possible infection"
+            ],
+            "White growth": [
+                "Possible powdery mildew",
+                "Fungal growth"
+            ],
+            "Black spots": [
+                "Possible fungal or bacterial infection",
+                "Environmental damage"
+            ],
+            "Holes in leaves": [
+                "Chewing insects",
+                "Other leaf-feeding pests"
+            ],
+            "Dry leaves": [
+                "Water stress",
+                "Heat exposure",
+                "Root or nutrient problems"
+            ]
+        }
+
         st.success("Symptoms detected: " + ", ".join(detected))
-        st.write(
-            "These symptoms may be associated with plant disease, "
-            "environmental stress, or nutrient deficiencies."
-        )
-        st.info(
-            "Recommendation: Scan a clear image of the affected leaf "
-            "to get an additional AI-based assessment."
-        )
+
+        st.subheader("🧬 Possible Causes")
+
+        for symptom in detected:
+            st.write(f"**{symptom}:**")
+            for cause in possible_causes[symptom]:
+                st.write("• " + cause)
+
+        st.subheader("🌱 Recommended Actions")
+        st.write("1. Check both sides of the affected leaves.")
+        st.write("2. Check soil moisture and watering conditions.")
+        st.write("3. Look for insects or unusual growth.")
+        st.write("4. Scan a clear leaf image using PHYTO-SCAN for an additional AI assessment.")
+
+        st.caption("These are possible causes, not confirmed diagnoses.")
+
     else:
         st.warning(
             "No recognised symptom keywords found. "
             "Try describing visible changes such as yellow leaves, "
             "brown spots, curling, or wilting."
         )
+
+    
