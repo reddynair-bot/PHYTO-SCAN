@@ -522,7 +522,7 @@ else:
         key="tracker_update_photo"
     )
 
-       if st.button("💾 Save Progress Update", key="save_plant_update"):
+    if st.button("💾 Save Progress Update", key="save_plant_update"):
         if not update_note.strip() and update_photo is None:
             st.warning("Add a note or a photo before saving.")
 
